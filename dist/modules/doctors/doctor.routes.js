@@ -1,0 +1,18 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.DoctorRoutes = void 0;
+const express_1 = require("express");
+const auth_middleware_1 = require("../../middlewares/auth.middleware");
+const validate_middleware_1 = require("../../middlewares/validate.middleware");
+const doctor_controller_1 = require("./doctor.controller");
+const doctor_validation_1 = require("./doctor.validation");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.protect);
+router.get('/', doctor_controller_1.DoctorController.getAllDoctors);
+router.post('/', (0, validate_middleware_1.validate)(doctor_validation_1.DoctorValidation.createDoctorValidation), doctor_controller_1.DoctorController.createDoctor);
+router.get('/:id/patients', doctor_controller_1.DoctorController.getDoctorPatients);
+router.post('/:id/patients', (0, validate_middleware_1.validate)(doctor_validation_1.DoctorValidation.addDoctorPatientValidation), doctor_controller_1.DoctorController.addPatientUnderDoctor);
+router.delete('/:id/patients/:patientId', doctor_controller_1.DoctorController.removePatientFromDoctor);
+router.patch('/:id', doctor_controller_1.DoctorController.updateDoctor);
+router.delete('/:id', doctor_controller_1.DoctorController.deleteDoctor);
+exports.DoctorRoutes = router;
