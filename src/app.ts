@@ -13,6 +13,10 @@ app.use(cors({ origin: env.clientUrl, credentials: true }));
 app.use(express.json());
 app.use(morgan('dev'));
 
+app.get('/', (_req, res) => {
+  res.status(200).json({ status: 'ok', message: 'API is running' });
+});
+
 app.get('/health', (_req, res) => {
   res.status(200).json({ status: 'ok' });
 });
