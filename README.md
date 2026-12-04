@@ -13,9 +13,3 @@ Doctor Tracker Backend is a secure, modular RESTful API built with Node.js, Expr
 
 ---
 
-## Setup Guide
-
-### 1. Clone the Repository
-```bash
-git clone [YOUR_BACKEND_GITHUB_REPO_URL]
-cd [YOUR_BACKEND_FOLDER_NAME]
